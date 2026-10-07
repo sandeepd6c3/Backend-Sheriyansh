@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/sandeepd6c3/Backend-Sheriyansh#readme",
   "dependencies": {
+    "cat-me": "^1.0.3",
     "chalk": "^4.1.2",
     "express": "^5.2.1",
     "mongoose": "^9.7.3",
