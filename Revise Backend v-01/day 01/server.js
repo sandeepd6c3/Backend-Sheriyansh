@@ -1,8 +1,11 @@
 // Starts the server 
 const app = require("./src/app")
+const connect = require("./db/db")
+const chalk = require('chalk');
+
+connect();
 
 app.listen(3000,()=>{
-    console.log("Server Starting ... ");
+  console.log(chalk.cyan.underline('Server running on http://localhost:3000'));
     
 })
-

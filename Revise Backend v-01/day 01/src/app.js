@@ -36,5 +36,20 @@ res.status(200).json({
 
 })
 
+app.patch('/notes/:index',(req,res)=>{
+    const index = req.params.index
+    const title = req.body.title
+    const description = req.body.description
+
+    notes [index].title = title
+    notes [index].description = description
+
+    res.status(200).json({
+        message: "Note Update Successfully !"
+    })
+})
+
+
+
 
 module.exports = app
