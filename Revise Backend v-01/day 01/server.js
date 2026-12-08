@@ -1,6 +1,6 @@
 // Starts the server 
 const app = require("./src/app")
-const connect = require("./db/db")
+const connect = require("./src/db/db")
 const chalk = require('chalk');
 
 connect();
