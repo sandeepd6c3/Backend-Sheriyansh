@@ -17,7 +17,7 @@ async function authArtist(req, res, next) {
         message: "You are not authorized to perform this action !",
       });
     }
-
+    req.user = decoded;
     next();
   } catch (error) {
     console.log(error);
@@ -27,6 +27,32 @@ async function authArtist(req, res, next) {
   }
 }
 
+async function authUser(req, res, next) {
+  const token = req.cookies.token;
+
+  if (!token) {
+    res.status(401).json({
+      message: "Unauthorized !",
+    });
+  }
+  try {
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      if (decoded.role !== "user") {
+          res.status(403).json({
+              message: "You are not authorized to perform this action !",
+          });
+      }
+      req.user = decoded;
+      next();
+  } catch {
+      console.log(err){
+          res.status(401).json({
+              message: "Unauthorized !",
+          });   
+      }
+  }
+}
+
 module.exports = {
-  authArtist,
+  authArtist,authUser
 };

@@ -87,7 +87,7 @@ async function createAlbum(req, res) {
     const album = await albumModel.create({
       title,
       musics: musics || [],
-      artist: decoded.id,
+      artist: req.user.id,
     });
 
     return res.status(201).json({
@@ -106,7 +106,45 @@ async function createAlbum(req, res) {
     });
   }
 }
+
+async function getAllMusics(req, res) {
+  try {
+    const musics = await musicModel.find().populate("artist", "name");
+    return res.status(200).json({
+      message: "Musics fetched successfully !",
+      musics,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: "Failed to fetch musics",
+    });
+  }
+}
+
+async function getAlbumById(req, res) {
+  const { id } = req.params;
+
+  try {
+    const album = await albumModel
+      .findById(id)("title artist")
+      .select.populate("musics")
+      .populate("artist", "name");
+    return res.status(200).json({
+      message: "Album fetched successfully !",
+      album,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: "Failed to fetch album",
+    });
+  }
+}
+
 module.exports = {
   createMusic,
   createAlbum,
+  getAlbumById,
+  getAllMusics,
 };
