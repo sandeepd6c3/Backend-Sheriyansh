@@ -1,6 +1,7 @@
 const jwt = require("jsonwebtoken");
 const musicModel = require("../models/music.model");
 const { uploadFile } = require("../services/storage.service");
+const albumModel = require("../models/album.model");
 
 async function createMusic(req, res) {
   const token = req.cookies?.token;
@@ -66,6 +67,46 @@ async function createMusic(req, res) {
   }
 }
 
+async function createAlbum(req, res) {
+  const token = req.cookies.token;
+
+  if (!token) {
+    return res.status(401).json({
+      message: "Unauthorized !",
+    });
+  }
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    if (decoded.role !== "artist") {
+      return res.status(403).json({
+        message: "You are not authorized to create album !",
+      });
+    }
+
+    const { title, musics } = req.body;
+    const album = await albumModel.create({
+      title,
+      musics: musics || [],
+      artist: decoded.id,
+    });
+
+    return res.status(201).json({
+      message: "Album created successfully !",
+      album: {
+        id: album._id,
+        title: album.title,
+        musics: album.musics,
+        artist: album.artist,
+      },
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: "Failed to create album",
+    });
+  }
+}
 module.exports = {
   createMusic,
+  createAlbum,
 };
